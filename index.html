@@ -568,22 +568,22 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
 }
 
 .preview-shell {margin:0;height:auto;min-height:100dvh}
-.preview-shell.preview-module > header {background:linear-gradient(115deg,#b82202,#8e1b08)}
-.preview-shell #mobileMenuToggle {border:1px solid #b18b40;border-radius:8px;font:700 14px system-ui;color:#171717}
-.preview-shell #tabs .tile {text-decoration:none;text-align:center;padding:8px;align-content:center}
-.preview-shell #tabs .tile {border-radius:8px;clip-path:none}
-.preview-shell #tabs .tile :is(b,span) {color:#171717}
-.preview-shell #tabs .tile:focus-visible {background:var(--metal-gold)}
-.preview-shell #tabs .tile:is([aria-disabled],:disabled) {opacity:.65;cursor:default}
-.preview-shell .release-main {width:100%;margin-inline:auto;max-width:var(--frame-width)}
-.preview-module .release-main .btn {background:var(--metal-gold);color:#171717}
+.preview-shell > header {z-index:2;padding-inline:max(var(--frame-padding),calc((100% - var(--frame-width))/2 + var(--frame-padding)))}
+.preview-shell #mobileMenuToggle {border:1px solid #b18b40;border-radius:8px;font:700 14px system-ui}
+.preview-shell #tabs .tile {font:700 14px system-ui;text-decoration:none;text-align:center}
+.preview-shell #tabs .tile:disabled {cursor:default}
+.preview-shell #tabs .tile:disabled:hover {background:var(--titanium);border-color:#a2a7ad}
+.preview-shell .release-main {position:relative;z-index:0;isolation:isolate;width:100%;margin-inline:auto}
+.release-main[inert] #matchdaySwitch {visibility:hidden}
+@media(max-width:850px){.preview-shell > header{padding-inline:12px}}
+@media(max-width:480px){.preview-shell > header{padding-inline:10px}}
 .release-main .demo {color:#553a14}
 .fixtures {list-style:none;padding:0;margin:16px 0}
 .fixtures li {border-top:1px solid var(--fve-card-edge);padding:10px 0}
 .fixtures time,.fixtures small {display:block;color:var(--description)}
 </style>
 </head>
-<body class="preview-shell preview-module" data-fve-theme="abendspiel">
+<body class="preview-shell preview-module" data-module="start" data-fve-theme="abendspiel">
   <header>
     <div class="compact-brand"><img src="./assets/fve-crest.svg" alt="FVE-Vereinswappen"><strong class="fve-brand-title">FVE <span class="fve-brand-name">ONE 360°</span></strong></div>
     <button id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="menu-icon" aria-hidden="true">☰</span>Menü</button>
@@ -616,6 +616,7 @@ const panel = document.getElementById('menuPanel');
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   panel.hidden = !open;
+  document.querySelector('.release-main').inert = open;
 }
 toggle.addEventListener('click', () => setMenu(panel.hidden));
 panel.addEventListener('click', event => {
