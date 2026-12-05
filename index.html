@@ -131,7 +131,7 @@
   .matchday-banner:has(#matchdaySwitch:not([hidden])) li h2 { padding-inline-end:0; }
   #matchdaySwitch { display:none; }
 }
-:root{--heading:#171717;--description:#555B63;--description-gold:#444950;--frame-width:1180px;--frame-padding:22px;--tile-gap:12px;--titanium:linear-gradient(150deg,#fff 0%,#edf0f3 45%,#cbd0d5 100%);--metal-gold:linear-gradient(150deg,#c59b47,#ffebaf 50%,#c69a3c)}
+.song-player{display:flex;align-items:center;gap:7px;position:relative;padding:4px 6px;border:1px solid #d4af37;border-radius:8px;background:#a82509;color:#fff;min-height:36px}.song-player .song-play{padding:0;width:27px;height:27px;border-radius:50%;font-size:13px;background:#f3ce78;color:#842109}.song-player .song-play:disabled{opacity:.55;cursor:default}.song-text strong{display:block;font-size:12px;line-height:1.15}.song-text small{display:block;font-size:10px;line-height:1.2;color:#ffe7a9;max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-options summary{list-style:none;padding:4px 8px;border:1px solid #d4af37;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.1;color:#f3ce78}.song-options summary::-webkit-details-marker{display:none}.song-options[open] summary{background:#f3ce78;color:#842109}.song-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:10;min-width:235px;display:grid;gap:10px;padding:12px;background:#fff;color:#842109;border:1px solid #d4af37;border-radius:9px;box-shadow:0 6px 20px #0003;font-size:12px;font-weight:600}.song-panel label{display:flex;align-items:center;gap:6px}.song-panel .song-file{display:grid}.song-panel input[type=file]{font:inherit;max-width:210px}.song-panel input[type=range]{width:100px;accent-color:#a82509}.song-panel input[type=checkbox]{accent-color:#a82509}@media(max-width:480px){.song-player{margin-right:auto}.song-panel{left:0;right:auto}}:root{--heading:#171717;--description:#555B63;--description-gold:#444950;--frame-width:1180px;--frame-padding:22px;--tile-gap:12px;--titanium:linear-gradient(150deg,#fff 0%,#edf0f3 45%,#cbd0d5 100%);--metal-gold:linear-gradient(150deg,#c59b47,#ffebaf 50%,#c69a3c)}
 
 /* Die äußere Offline-Navigation und alle Module teilen dieselben Designwerte. */
 body.preview-shell{display:flex;flex-direction:column;height:100dvh;color:var(--heading);background:#f1f2f3}
@@ -571,6 +571,7 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
 .preview-shell > header {z-index:2;padding-inline:max(var(--frame-padding),calc((100% - var(--frame-width))/2 + var(--frame-padding)))}
 .preview-shell #mobileMenuToggle {border:1px solid #b18b40;border-radius:8px;font:700 14px system-ui}
 .preview-shell #tabs {--heading:#171717;--description:#555B63;--description-gold:#444950}
+.preview-shell .song-player {--heading:#171717;--description:#555B63;--description-gold:#444950;color-scheme:light}
 .preview-shell #tabs .tile {font:700 14px system-ui;text-decoration:none;text-align:center}
 .preview-shell #tabs .tile:disabled {cursor:default}
 .preview-shell #tabs .tile:disabled:hover {background:var(--titanium);border-color:#a2a7ad}
@@ -599,6 +600,7 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
         <a class="tile" href="https://fvefreundschaftsspielmelder.github.io/FVE1920Eppertshausen/"><b>Spielmelder</b><span>Bestehende Vereins-App</span><i class="nav-led" aria-hidden="true"></i></a>
         <button type="button" class="tile" disabled><b>Trainerbereich</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
       </nav>
+      <section class="song-player" aria-label="FVE Vereinssong"><button id="songPlay" class="song-play" type="button" aria-label="Vereinssong abspielen"><img src="./assets/fve-crest.svg" alt="FVE-Vereinswappen"><i class="song-led" aria-hidden="true"></i></button><div class="song-text"><strong>FVE Vereinssong</strong><small id="songStatus" aria-live="polite">Wappen zum Abspielen antippen</small><div class="equalizer" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i></div></div><details class="song-options"><summary aria-label="Musikplayer-Einstellungen">⚙</summary><div class="song-panel"><label>Lautstärke <input id="songVolume" type="range" min="0" max="100" value="70" aria-label="Lautstärke"></label><button id="songMute" type="button" aria-pressed="false">Stumm schalten</button><label><input id="songLoop" type="checkbox"> Wiederholen</label></div></details><audio id="songAudio" preload="none" src="./assets/fve-song.mp3"></audio></section>
     </div>
   </header>
   <main class="release-main preview-module">
@@ -730,6 +732,38 @@ const games=[{"officialId":true,"date":"2026-12-04","time":"17:00","home":true,"
   }
   $('highlightToday').onclick=()=>{view='today';render();};$('highlightWeek').onclick=()=>{view='week';render();};window.addEventListener('pageshow',render);render();
 
+})();</script>
+  <script>(()=>{
+  const audio = document.getElementById('songAudio');
+  const play = document.getElementById('songPlay');
+  const mute = document.getElementById('songMute');
+  const status = document.getElementById('songStatus');
+  audio.volume = 0.7;
+  function update() {
+    const playing = !audio.paused && !audio.ended;
+    play.closest('.song-player').classList.toggle('playing', playing);
+    play.setAttribute('aria-pressed', String(playing));
+    play.setAttribute('aria-label', playing ? 'Vereinssong pausieren' : 'Vereinssong abspielen');
+    status.textContent = playing ? 'Wappen zum Pausieren antippen' : 'Wappen zum Abspielen antippen';
+  }
+  play.addEventListener('click', async () => {
+    if (!audio.paused) { audio.pause(); return; }
+    try { await audio.play(); }
+    catch { status.textContent = 'Der Vereinssong konnte nicht geladen werden.'; }
+  });
+  for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, update);
+  mute.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    mute.setAttribute('aria-pressed', String(audio.muted));
+    mute.textContent = audio.muted ? 'Ton einschalten' : 'Stumm schalten';
+  });
+  document.getElementById('songVolume').addEventListener('input', event => {
+    audio.volume = Number(event.target.value) / 100;
+  });
+  document.getElementById('songLoop').addEventListener('change', event => {
+    audio.loop = event.target.checked;
+  });
+  update();
 })();</script>
 </body>
 </html>
