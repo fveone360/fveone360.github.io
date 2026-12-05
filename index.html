@@ -568,8 +568,11 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
 }
 
 .preview-shell {margin:0;height:auto;min-height:100dvh}
-.preview-shell.preview-module > header {background:linear-gradient(115deg,#941923,#64121a)}
+.preview-shell.preview-module > header {background:linear-gradient(115deg,#b82202,#8e1b08)}
+.preview-shell #mobileMenuToggle {border:1px solid #b18b40;border-radius:8px;font:700 14px system-ui;color:#171717}
 .preview-shell #tabs .tile {text-decoration:none;text-align:center;padding:8px;align-content:center}
+.preview-shell #tabs .tile {border-radius:8px;clip-path:none}
+.preview-shell #tabs .tile :is(b,span) {color:#171717}
 .preview-shell #tabs .tile:focus-visible {background:var(--metal-gold)}
 .preview-shell #tabs .tile:is([aria-disabled],:disabled) {opacity:.65;cursor:default}
 .preview-shell .release-main {width:100%;margin-inline:auto;max-width:var(--frame-width)}
@@ -605,13 +608,6 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
     </section><section class="highlights panel" aria-label="Spiel-Highlights">
       <div class="panel-body"><div class="highlight-title"><div><h2 class="panel-heading">Spiel-Highlights</h2></div></div><div class="highlight-tabs"><button type="button" class="tab active" id="highlightToday" aria-pressed="true">Heute</button><button type="button" class="tab" id="highlightWeek" aria-pressed="false">Diese Woche</button></div><p class="hint" id="highlightDate"></p><div id="highlightGames" class="highlight-games" aria-live="polite"></div><p class="hint" id="highlightSource"></p><a class="btn" href="spielplan-offiziell.html">Alle Begegnungen öffnen</a></div>
     </section>
-    <div class="grid">
-      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Vereinsnachrichten</h2><p>In Vorbereitung</p></div></section>
-      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Trainingsplan</h2><p>Trainingszeiten und Trainingsorte nach Mannschaft.</p><a class="btn" href="./trainingsplan.html">Trainingszeiten ansehen</a></div></section>
-      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Freundschaftsspielmelder</h2><p>Meldungen laufen über die bestehende Vereins-App.</p><a class="btn" href="https://fvefreundschaftsspielmelder.github.io/FVE1920Eppertshausen/">Bestehende Vereins-App öffnen</a></div></section>
-      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Helferliste</h2><p>Helfereinsätze über den externen Helferdienst.</p><a class="btn" href="https://www.helferliste.online">Helferliste öffnen</a></div></section>
-      <section class="panel" id="installation"><div class="panel-body"><span class="badge ready">Kostenlos</span><h2 class="panel-heading">App-Installation</h2><p>FVE ONE 360° direkt auf dem Startbildschirm öffnen.</p><button class="btn gold" id="installApp" type="button">App installieren</button><div class="hint" id="installHelp" role="status" hidden></div></div></section>
-    </div>
 
     <footer class="foot">FV 1920 Eppertshausen e. V.</footer>
   </main>
@@ -631,20 +627,7 @@ document.addEventListener('keydown', event => {
     toggle.focus();
   }
 });
-  const installButton=document.getElementById('installApp'), help=document.getElementById('installHelp');
-    let promptEvent=null;
-    const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-    function updateInstall(){if(installed()){installButton.hidden=true;help.hidden=false;help.textContent='Die App ist bereits installiert.';}}
-    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;});
-    window.addEventListener('appinstalled',()=>{promptEvent=null;updateInstall();});
-    installButton.addEventListener('click',async()=>{
-      if(installed()){updateInstall();return;}
-      if(promptEvent){const event=promptEvent;promptEvent=null;await event.prompt();await event.userChoice;return;}
-      help.hidden=false;help.textContent=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'In Safari: Teilen → Zum Home-Bildschirm → Hinzufügen.':/Android/i.test(navigator.userAgent)?'Im Chrome-Menü (⋮): App installieren oder Zum Startbildschirm hinzufügen.':'Im Browser-Menü: App installieren bzw. als App speichern (falls unterstützt).';
-    });
-    updateInstall();
-    if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
-  </script>
+  if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));</script>
   <script>(()=>{
 const $=id=>document.getElementById(id);
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
