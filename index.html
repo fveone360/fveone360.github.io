@@ -13,7 +13,125 @@
     main{max-width:1180px;margin:auto;padding:21px 22px 40px}.demo{background:#fff8e5;border:1px solid #e8d2a2;color:#77581c;padding:11px 15px;border-radius:12px;font-size:12px;margin:0 0 20px}.intro{margin:0 0 18px}.intro h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1px;line-height:1.16;color:#d73104;margin:0 0 5px}.intro p{margin:0;color:var(--muted);font-size:14px}.eyebrow{font-size:10px;font-weight:850;color:#9c7423;letter-spacing:1.6px}
     .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}.tab{background:#fafafa;color:#252525;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:750;text-decoration:none;border:1px solid var(--line);display:inline-flex;align-items:center;min-height:44px}.tab.active{background:#d73104;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 32px #42151c12;overflow:hidden;display:flex;flex-direction:column}.panel-body{padding:18px;display:flex;flex-direction:column;flex:1;align-items:flex-start}.panel-heading{font-size:18px;font-weight:850;color:#d73104;margin:12px 0 6px;letter-spacing:-.3px}.panel p{font-size:13px;color:var(--muted);margin:0 0 18px;flex:1}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:#efe9e1;color:#252525;font-weight:800;font-size:10px;padding:4px 8px;white-space:nowrap}.badge.ready{background:#e8f4eb;color:#2d6d42}.badge.preview{background:#fff0c8;color:#815c13}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:12px 13px;font-size:13px;font-weight:800;background:linear-gradient(115deg,#d73104,#d73104);color:white;min-height:44px}.btn.gold{background:#f2e5c4;color:#604721;border:1px solid #dfc995}.panel .hint{font-size:12px;color:#252525;margin:12px 0 0;flex:auto}.foot{text-align:center;color:#252525;font-size:12px;margin-top:27px}
     @media(max-width:740px){main{padding:15px 12px 30px}.header{padding:17px 12px}.crest{width:47px}.identity{gap:9px}.club{font-size:8px;letter-spacing:1px}.grid{gap:12px}}
-  :root{--heading:#171717;--description:#555B63;--description-gold:#444950;--frame-width:1180px;--frame-padding:22px;--tile-gap:12px;--titanium:linear-gradient(150deg,#fff 0%,#edf0f3 45%,#cbd0d5 100%);--metal-gold:linear-gradient(150deg,#c59b47,#ffebaf 50%,#c69a3c)}
+  .highlights{margin-bottom:20px}.highlight-title{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap}.highlight-title h2{margin:5px 0 12px}.highlight-tabs{display:flex;gap:7px;margin:6px 0}.highlight-tabs button{cursor:pointer}.highlight-games{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}.highlight-game{border:1px solid #dedede;border-left:4px solid #d73104;background:#fafafa;border-radius:10px;padding:12px;min-width:0}.highlight-game.away{border-left-color:#627c94}.highlight-game.cancelled{border-left-color:#bc2400;background:#fff2ef}.highlight-game strong,.highlight-game small{display:block;overflow-wrap:anywhere}.highlight-game small{margin-top:5px}.highlight-games .empty{color:#252525;border:1px dashed #dedede;padding:14px;border-radius:10px;margin:0}#pushDialog{width:min(650px,calc(100% - 24px));border:1px solid #dedede;border-top:4px solid #d4af37;border-radius:16px;padding:20px;color:#101010;max-height:90vh;overflow:auto;box-shadow:0 12px 50px #0004}#pushDialog::backdrop{background:#0007}.push-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.push-head h2,#pushDialog h3{color:#d73104;margin:0}.push-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin:10px 0 18px}.push-option{display:flex;gap:9px;align-items:center;padding:10px;border:1px solid #dedede;border-radius:9px;background:#fafafa;font-weight:650;font-size:14px;cursor:pointer}.push-option input{width:18px;height:18px;accent-color:#d73104;flex:none}.push-note{font-size:13px;background:#fff8e5;border-radius:9px;padding:12px;color:#604721;margin:12px 0}@media(max-width:600px){#pushDialog{padding:14px}.push-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.matchday-banner {
+  position:relative;
+  margin-bottom: 20px;
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid #d4af37;
+  border-bottom: 4px solid #d4af37;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(130deg, transparent 0 62px, #ffffff0b 63px 64px, transparent 65px 124px),
+    radial-gradient(ellipse at 18% 0%, #ef4815, transparent 65%),
+    #b82202;
+  color: #fff;
+  box-shadow: 0 8px 20px #64130833;
+}
+.matchday-banner h2 { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0; min-height:44px; color:#ffe4a3; font-size:clamp(16px, 2.1vw, 25px); }
+.matchday-banner h2 .matchday-subtitle { color:#fff0c8; }
+.matchday-banner h2 span {
+  border-radius:5px;
+  background:var(--metal-gold, linear-gradient(150deg,#c59b47,#ffebaf 50%,#c69a3c));
+  color:#241506;
+  padding:5px 9px;
+  font-size:13px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+#matchdaySwitch {
+  position:absolute;
+  z-index:1;
+  inset-block-start:clamp(14px, 2.5vw, 26px);
+  inset-inline-end:clamp(14px, 2.5vw, 26px);
+  width:55px;
+  height:44px;
+  border:0;
+  padding:0;
+  border-radius:12px;
+  background:none;
+  color:#fff;
+  cursor:pointer;
+}
+#matchdaySwitch::before,#matchdaySwitch::after {
+  position:absolute;
+  content:"";
+  pointer-events:none;
+}
+#matchdaySwitch::before {
+  inset:10px 0;
+  border-radius:999px;
+  background:#6b2619;
+  box-shadow:inset 0 0 0 1px #ffda9766;
+}
+#matchdaySwitch::after {
+  top:13px;
+  left:3px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px #24150666;
+  transition:transform .18s ease;
+}
+#matchdaySwitch span {
+  position:absolute;
+  inset:10px 7px 10px 22px;
+  font-size:10px;
+  font-weight:750;
+  line-height:24px;
+}
+#matchdaySwitch[aria-checked=true]::before { background:var(--metal-gold, #f3ce78); }
+#matchdaySwitch[aria-checked=true]::after { transform:translateX(31px); }
+#matchdaySwitch[aria-checked=true] span { inset-inline:7px 22px; color:#241506; }
+#matchdaySwitch:focus-visible { outline:2px solid white; outline-offset:2px; }
+.matchday-banner ul {
+  display:grid;
+  padding:0;
+  margin:0;
+  list-style: none;
+}
+.matchday-banner li {
+  grid-area:1 / 1;
+  min-width:0;
+  overflow-wrap:anywhere;
+  visibility:hidden;
+}
+.matchday-banner:has(#matchdaySwitch:not([hidden])) li h2 { padding-inline-end:65px; }
+.matchday-fixture {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  margin-top:8px;
+}
+.matchday-banner li.matchday-current { visibility:visible; }
+.matchday-fixture strong,.matchday-banner .matchday-news h3 { color:#fff; font-size:clamp(19px, 3vw, 30px); line-height:1.16; }
+.matchday-banner .matchday-news h3 { margin:8px 0 4px; }
+.matchday-banner .matchday-news p { margin:0; color:#fff7e6; white-space:pre-wrap; }
+.matchday-time { color:#f8da93; font-size:clamp(15px, 2vw, 22px); font-weight:750; white-space:nowrap; }
+.matchday-rotating:not(.matchday-paused) ul { animation:matchday-fade 9s ease-in-out infinite; }
+.matchday-rotating:not(.matchday-paused) .matchday-news :is(h3,p) {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+.matchday-paused ul { gap:14px; }
+.matchday-paused li { grid-area:auto; visibility:visible; }
+@keyframes matchday-fade {
+  0%, 100% { opacity:0; }
+  12%, 86% { opacity:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .matchday-rotating:not(.matchday-paused) ul { animation:none; gap:14px; }
+  .matchday-rotating:not(.matchday-paused) .matchday-news :is(h3,p) { display:block; overflow:visible; }
+  .matchday-banner li { grid-area:auto; visibility:visible; }
+  .matchday-banner:has(#matchdaySwitch:not([hidden])) li h2 { padding-inline-end:0; }
+  #matchdaySwitch { display:none; }
+}
+:root{--heading:#171717;--description:#555B63;--description-gold:#444950;--frame-width:1180px;--frame-padding:22px;--tile-gap:12px;--titanium:linear-gradient(150deg,#fff 0%,#edf0f3 45%,#cbd0d5 100%);--metal-gold:linear-gradient(150deg,#c59b47,#ffebaf 50%,#c69a3c)}
 
 /* Die äußere Offline-Navigation und alle Module teilen dieselben Designwerte. */
 body.preview-shell{display:flex;flex-direction:column;height:100dvh;color:var(--heading);background:#f1f2f3}
@@ -453,8 +571,8 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
 .preview-shell.preview-module > header {background:linear-gradient(115deg,#941923,#64121a)}
 .preview-shell #tabs .tile {text-decoration:none;text-align:center;padding:8px;align-content:center}
 .preview-shell #tabs .tile:focus-visible {background:var(--metal-gold)}
-.preview-shell #tabs .tile[aria-disabled] {opacity:.5}
-.preview-shell .release-main {width:100%;margin-inline:auto}
+.preview-shell #tabs .tile:is([aria-disabled],:disabled) {opacity:.65;cursor:default}
+.preview-shell .release-main {width:100%;margin-inline:auto;max-width:var(--frame-width)}
 .preview-module .release-main .btn {background:var(--metal-gold);color:#171717}
 .release-main .demo {color:#553a14}
 .fixtures {list-style:none;padding:0;margin:16px 0}
@@ -469,18 +587,26 @@ body.preview-module{--ink:var(--heading);--muted:var(--description);color:var(--
     <div id="menuPanel" hidden>
       <nav id="tabs" aria-label="App-Bereiche">
         <a class="tile" href="./spielplan-offiziell.html"><b>Spielplan</b><span>Termine &amp; Ergebnisse</span><i class="nav-led" aria-hidden="true"></i></a>
-        <a class="tile" href="./trainingsplan.html"><b>Trainingsplan</b><span>Trainingszeiten</span><i class="nav-led" aria-hidden="true"></i></a>
+        <button type="button" class="tile" disabled><b>Live-Center</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
+        <button type="button" class="tile" disabled><b>Verkaufscontainer</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
+        <button type="button" class="tile" disabled><b>Vereinsleben</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
+        <button type="button" class="tile" disabled><b>Verwaltung</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
+        <button type="button" class="tile" disabled><b>Platzbelegung</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
         <a class="tile" href="https://fvefreundschaftsspielmelder.github.io/FVE1920Eppertshausen/"><b>Spielmelder</b><span>Bestehende Vereins-App</span><i class="nav-led" aria-hidden="true"></i></a>
-        <a class="tile" href="https://www.helferliste.online"><b>Helferliste</b><span>Externer Helferdienst</span><i class="nav-led" aria-hidden="true"></i></a>
-        <a class="tile" href="#installation"><b>App-Installation</b><span>Zum Startbildschirm</span><i class="nav-led" aria-hidden="true"></i></a>
+        <button type="button" class="tile" disabled><b>Trainerbereich</b><span>In Vorbereitung</span><i class="nav-led" aria-hidden="true"></i></button>
       </nav>
     </div>
   </header>
   <main class="release-main preview-module">
 
-    <div class="intro"><h1>Willkommen beim FVE</h1><p>Ein Verein. Eine App. Alles drin.</p></div>
+    <section class="matchday-banner" id="matchdayBanner" aria-label="Spieltag und Vereinsnachrichten" hidden>
+      <button id="matchdaySwitch" type="button" role="switch" aria-label="Automatischen Bannerwechsel" aria-checked="true" title="Bannerwechsel ein- oder ausschalten"><span aria-hidden="true">An</span></button>
+      <ul id="matchdayGames"></ul>
+    </section><section class="highlights panel" aria-label="Spiel-Highlights">
+      <div class="panel-body"><div class="highlight-title"><div><h2 class="panel-heading">Spiel-Highlights</h2></div></div><div class="highlight-tabs"><button type="button" class="tab active" id="highlightToday" aria-pressed="true">Heute</button><button type="button" class="tab" id="highlightWeek" aria-pressed="false">Diese Woche</button></div><p class="hint" id="highlightDate"></p><div id="highlightGames" class="highlight-games" aria-live="polite"></div><p class="hint" id="highlightSource"></p><a class="btn" href="spielplan-offiziell.html">Alle Begegnungen öffnen</a></div>
+    </section>
     <div class="grid">
-      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Spielplan</h2><p>Festgelegte Begegnungen aus dem DFBnet-Vereinsspielplan.</p><a class="btn" href="./spielplan-offiziell.html">Spielplan öffnen</a></div></section>
+      <section class="panel"><div class="panel-body"><h2 class="panel-heading">Vereinsnachrichten</h2><p>In Vorbereitung</p></div></section>
       <section class="panel"><div class="panel-body"><h2 class="panel-heading">Trainingsplan</h2><p>Trainingszeiten und Trainingsorte nach Mannschaft.</p><a class="btn" href="./trainingsplan.html">Trainingszeiten ansehen</a></div></section>
       <section class="panel"><div class="panel-body"><h2 class="panel-heading">Freundschaftsspielmelder</h2><p>Meldungen laufen über die bestehende Vereins-App.</p><a class="btn" href="https://fvefreundschaftsspielmelder.github.io/FVE1920Eppertshausen/">Bestehende Vereins-App öffnen</a></div></section>
       <section class="panel"><div class="panel-body"><h2 class="panel-heading">Helferliste</h2><p>Helfereinsätze über den externen Helferdienst.</p><a class="btn" href="https://www.helferliste.online">Helferliste öffnen</a></div></section>
@@ -519,5 +645,106 @@ document.addEventListener('keydown', event => {
     updateInstall();
     if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
   </script>
+  <script>(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
+const games=[{"officialId":true,"date":"2026-12-04","time":"17:00","home":true,"team":"FV Eppertshausen 2","opponent":"TSV Altheim 1","category":"D-Junioren"},{"officialId":true,"date":"2026-12-05","time":"13:00","home":true,"team":"FV Eppertshausen 2","opponent":"TS Ober-Roden 3","category":"E-Junioren"},{"officialId":true,"date":"2026-12-05","time":"15:00","home":true,"team":"FV Eppertshausen 1","opponent":"TSG Bad König 1","category":"C-Junioren"},{"officialId":true,"date":"2026-12-06","time":"18:00","home":false,"team":"SC Vikt. 06 Griesheim 2","opponent":"FV Eppertshausen 1","category":"A-Junioren"},{"officialId":true,"date":"2026-12-10","time":"17:30","home":false,"team":"SV Groß-Bieberau 1","opponent":"FV Eppertshausen 2","category":"E-Junioren"},{"officialId":true,"date":"2026-12-12","time":"12:00","home":true,"team":"FV Eppertshausen 1","opponent":"JFV Groß-Umstadt 3","category":"D-Junioren"},{"officialId":true,"date":"2026-12-28","time":"09:00","home":false,"team":"FC Viktoria Urberach 1 (FB, FJ)","opponent":"FV Eppertshausen 1 (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"09:45","home":false,"team":"Germania Ober-Roden (FB, FJ)","opponent":"FV Eppertshausen 1 (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"10:30","home":true,"team":"FV Eppertshausen 1 (FB, FJ)","opponent":"Spvgg. Oberrad (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"11:15","home":false,"team":"TSV Langstadt 1 (FB, FJ)","opponent":"FV Eppertshausen 1 (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"11:51","home":true,"team":"FV Eppertshausen 1 (FB, FJ)","opponent":"Gemaa Tempelsee OF III (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"12:18","home":false,"team":"SC Hassia Dieburg 1 (FB, FJ)","opponent":"FV Eppertshausen 1 (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2026-12-28","time":"12:45","home":true,"team":"FV Eppertshausen 1 (FB, FJ)","opponent":"TS Ober-Roden 1 (FB, FJ)","category":"F-Junioren"},{"officialId":true,"date":"2027-01-17","time":"09:30","home":false,"team":"FC Kickers Rhein-Main GG - Kinderfestival","opponent":"FV Eppertshausen 1","category":"F-Junioren"},{"officialId":true,"date":"2027-01-31","time":"13:00","home":true,"team":"FV Eppertshausen II","opponent":"SV Weiterstadt","category":"Herren"},{"officialId":true,"date":"2027-02-04","time":"19:00","home":true,"team":"FV Eppertshausen","opponent":"TS Ober-Roden","category":"Herren"},{"officialId":true,"date":"2027-02-07","time":"13:00","home":true,"team":"FV Eppertshausen II","opponent":"TSG Messel II","category":"Herren"},{"officialId":true,"date":"2027-02-14","time":"15:00","home":false,"team":"Germ. Eberstadt","opponent":"FV Eppertshausen","category":"Herren"},{"officialId":true,"date":"2027-02-17","time":"19:30","home":true,"team":"FV Eppertshausen","opponent":"TSV Altheim","category":"Herren"},{"officialId":true,"date":"2027-02-20","time":"16:00","home":false,"team":"Darmstädter TSG 1","opponent":"FV Eppertshausen 1","category":"A-Junioren"},{"officialId":true,"date":"2027-02-21","time":"13:00","home":true,"team":"FV Eppertshausen II","opponent":"SV Viktoria Kleestadt II","category":"Herren"},{"officialId":true,"date":"2027-02-21","time":"15:00","home":true,"team":"FV Eppertshausen","opponent":"SG Nieder-Roden","category":"Herren"},{"officialId":true,"date":"2027-02-27","time":"12:00","home":false,"team":"JFV Gersprenztal 3","opponent":"FV Eppertshausen 1","category":"D-Junioren"},{"officialId":true,"date":"2027-02-27","time":"15:00","home":true,"team":"FV Eppertshausen","opponent":"SG Modau","category":"Herren"},{"officialId":true,"date":"2027-02-27","time":"18:00","home":false,"team":"JSG Dieburg-Klein-Zimmern 1","opponent":"FV Eppertshausen 1","category":"A-Junioren"},{"officialId":true,"date":"2027-02-28","time":"10:30","home":true,"team":"FV Eppertshausen1","opponent":"JFV Groß-Umstadt 2","category":"B-Junioren"},{"officialId":true,"date":"2027-02-28","time":"12:30","home":true,"team":"FV Eppertshausen II","opponent":"Viktoria Klein-Zimmern","category":"Herren"}];
+  let view='today';const localDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),date=d=>new Date(d+'T12:00:00Z'),iso=d=>d.toISOString().slice(0,10),add=(d,n)=>{const a=date(d);a.setUTCDate(a.getUTCDate()+n);return iso(a);},format=d=>new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'numeric',timeZone:'UTC'}).format(date(d));
+  const ticker = $('matchdayGames');
+  const tickerSwitch = $('matchdaySwitch');
+  const tickerBanner = $('matchdayBanner');
+
+  let tickerOrder = [];
+  let tickerIndex = 0;
+  let activeSlide;
+  function showSlide(slide) {
+    activeSlide?.classList.remove('matchday-current');
+    activeSlide = slide;
+    activeSlide?.classList.add('matchday-current');
+  }
+  ticker.addEventListener('animationiteration', event => {
+    if (event.target !== ticker || tickerOrder.length < 2) return;
+    tickerIndex = (tickerIndex + 1) % tickerOrder.length;
+    showSlide(tickerOrder[tickerIndex]);
+  });
+  tickerSwitch.onclick = () => {
+    const paused = tickerBanner.classList.toggle('matchday-paused');
+    tickerSwitch.setAttribute('aria-checked', String(!paused));
+    tickerSwitch.firstElementChild.textContent = paused ? 'Aus' : 'An';
+  };
+  function matchdayHeading(label, subtitle) {
+    const heading = el('h2');
+    heading.append(el('span', label));
+    if (subtitle) heading.append(el('strong', subtitle, 'matchday-subtitle'));
+    return heading;
+  }
+  function renderMatchday(games, today) {
+    const fixtures = games.filter(game => !game.publicFixture && game.officialId && game.date === today &&
+      !game.rescheduled && !['cancelled', 'postponed', 'deleted'].includes(game.status));
+    fixtures.sort((a, b) => a.time.localeCompare(b.time));
+    const liveSlides = fixtures.map(game => {
+      const item = el('li', undefined, 'matchday-live');
+      const fixture = el('div', undefined, 'matchday-fixture');
+      fixture.append(el('span', game.time + ' Uhr', 'matchday-time'), el('strong', game.team + ' gegen ' + game.opponent));
+      item.append(matchdayHeading('Heute angesetzt'), fixture);
+      return item;
+    });
+    const newsSlides = [], latestNews = [];
+    tickerOrder = [];
+    for (let i = 0; i < Math.max(liveSlides.length, latestNews.length); i++) {
+      if (liveSlides.length) tickerOrder.push(liveSlides[i % liveSlides.length]);
+      if (latestNews.length) tickerOrder.push(latestNews[i % latestNews.length]);
+    }
+    tickerIndex = 0;
+    ticker.replaceChildren(...liveSlides, ...newsSlides);
+    showSlide(tickerOrder[0]);
+    tickerBanner.classList.toggle('matchday-rotating', tickerOrder.length > 1);
+    tickerSwitch.hidden = liveSlides.length + newsSlides.length < 2;
+    tickerBanner.hidden = !tickerOrder.length;
+  }
+  function render() {
+    const today=localDate();
+    const start=view==='today'?today:add(today,-((date(today).getUTCDay()+6)%7));
+    const end=view==='today'?today:add(start,6);
+    $('highlightDate').textContent=view==='today'?format(today):format(start)+' – '+format(end);
+    for(const [id,mode] of [['highlightToday','today'],['highlightWeek','week']]){
+      $(id).classList.toggle('active',view===mode);
+      $(id).setAttribute('aria-pressed',String(view===mode));
+    }
+    const root=$('highlightGames');
+    const source=$('highlightSource');
+    root.replaceChildren();
+    const snapshot={games};
+    renderMatchday(games,today);
+    const matches=snapshot.games.filter(g=>g.officialId&&!g.deleted_at&&g.status!=='deleted'&&g.date>=start&&g.date<=end)
+      .sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+    for(const g of matches){
+      const changed=g.rescheduled||g.status==='postponed';
+      const status=g.category;
+      const row=el('article',undefined,'highlight-game '+(!g.home?'away':'')+(g.status==='cancelled'||changed?' cancelled':''));
+      const key=g.opponentKey||String(g.opponent).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+      const crest=snapshot.crests?.[key];
+      const mark=el('span','◇');
+      mark.style.marginRight='7px';
+      if(crest&&/^data:image\/(png|jpeg|webp);base64,/.test(crest)){
+        const img=el('img');
+        img.src=crest;
+        img.alt='Gegnerwappen';
+        img.width=26;
+        img.height=26;
+        img.style.objectFit='contain';
+        row.append(img);
+      }else row.append(mark);
+      const goals=side=>g.liveEvents.filter(event=>event.type==='goal'&&!event.reverted&&event.side===side).length;
+      const score=Array.isArray(g.liveEvents)?' · '+goals('fve')+':'+goals('opp'):'';
+      row.append(el('small',format(g.date)+' · '+g.time+' Uhr · '+status),el('strong',g.team+' gegen '+g.opponent+score));
+      root.append(row);
+    }
+    if(!matches.length)root.append(el('p','Keine Begegnungen im geladenen Zeitraum.','empty'));
+    source.textContent='DFBnet-Vereinsspielplan vom 4. Dezember 2026.';
+  }
+  $('highlightToday').onclick=()=>{view='today';render();};$('highlightWeek').onclick=()=>{view='week';render();};window.addEventListener('pageshow',render);render();
+
+})();</script>
 </body>
 </html>
