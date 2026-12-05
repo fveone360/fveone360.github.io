@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d73104"><title>FVE ONE 360° – Offizieller Spielplan</title>
+
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f2f3;color:#101010;font:16px/1.5 system-ui,sans-serif}header{background:radial-gradient(ellipse at 18% 0%,#ef4815,transparent 65%),linear-gradient(125deg,#b82202,#b82202);border-bottom:4px solid #d4af37;color:white}.head{max-width:1180px;margin:auto;padding:20px;display:flex;align-items:center;gap:15px}.head img{width:63px;height:auto}.head small{color:#ffe1a0;font-weight:800;letter-spacing:1px}.head strong{display:block;font-size:clamp(23px,4vw,36px)}main{max-width:1180px;margin:auto;padding:20px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}a{color:#d73104}a.btn{display:inline-block;background:#d73104;color:white;padding:11px 15px;border-radius:10px;text-decoration:none;font-weight:750}.panel{background:white;border:1px solid #dedede;border-radius:17px;padding:18px;box-shadow:0 12px 32px #42151c12}h1{color:#d73104;margin:0 0 8px}p{margin:0 0 16px}.note{font-size:13px;color:#252525;margin-top:16px}</style><style>:is(.preview-module,#sharedPush)[data-fve-theme="stadionrot"] {
+  --landing-bg:radial-gradient(ellipse at 2% 2%,#ad2c19,#68150c 60%,#50140f);
+  --landing-stripe:#ffd78611;
+  --fve-card-metal:#721a12;
+  --landing-idea:#581b12;
+  --landing-fixture:#8a2c20;
+  --landing-tab:#52180f;
+  --fve-card-edge:#be794a;
+  --heading:#fff5e3;
+  --description:#ffdfb4;
+  --landing-accent:#f2ca74;
+  --landing-selected-text:#321607;
+  --fve-color-scheme:dark;
+}
+:is(.preview-module,#sharedPush)[data-fve-theme="gold"] {
+  --landing-bg:radial-gradient(ellipse at 7% 0%,#f3d996,#dfb365 70%,#d1a256);
+  --landing-stripe:#80371514;
+  --fve-card-metal:#eed092;
+  --landing-idea:#e6bc75;
+  --landing-fixture:#f4dda9;
+  --landing-tab:#e6ba70;
+  --fve-card-edge:#ae773d;
+  --heading:#3e1a0c;
+  --description:#61321e;
+  --landing-accent:#95260e;
+  --landing-selected-text:#fff5e2;
+  --fve-color-scheme:light;
+}
+:is(.preview-module,#sharedPush)[data-fve-theme="abendspiel"] {
+  --landing-bg:radial-gradient(ellipse at 12% 0%,#572421,#2d1c20 55%,#24191c);
+  --landing-stripe:#fdd79c10;
+  --fve-card-metal:#39282b;
+  --landing-idea:#3c292b;
+  --landing-fixture:#4d3236;
+  --landing-tab:#291c20;
+  --fve-card-edge:#a47158;
+  --heading:#fff3e0;
+  --description:#ebd0bc;
+  --landing-accent:#edc370;
+  --landing-selected-text:#321607;
+  --fve-color-scheme:dark;
+}
+
+.preview-module[data-fve-theme],
+.preview-module[data-fve-theme][data-module="friendly"]:has(#login) {
+  min-height:100vh;
+  color-scheme:var(--fve-color-scheme);
+  --line:var(--fve-card-edge);
+  --fve-card-relief:none;
+  --fve-title-size:clamp(22px,3vw,26px);
+  --fve-heading-size:20px;
+  --fve-subheading-size:17px;
+  --fve-body-size:16px;
+  --fve-control-size:14px;
+  --fve-note-size:13px;
+  background:
+    repeating-linear-gradient(130deg,transparent 0 63px,var(--landing-stripe) 64px 65px,transparent 66px 126px),
+    var(--landing-bg);
+  color:var(--heading);
+  font:var(--fve-body-size)/1.5 var(--fve-font);
+}
+.preview-module[data-fve-theme] > header {
+  background:linear-gradient(115deg,#b82202,#8e1b08);
+  color:#fff5e3;
+}
+.preview-module[data-fve-theme] > header :is(.fve-brand-title,h1) {
+  color:#fff5e3;
+  font-size:var(--fve-title-size);
+}
+.preview-module[data-fve-theme] > header .friendly-brand h1 { color:#ffe4a3; }
+.preview-module[data-fve-theme] > header :is(.caption,small,.club) { color:#ffe4a3; }
+.preview-module[data-fve-theme] :is(main,.master-main,#trainer,#admin,.dashboard-card,.admin-content) :is(h1,h2,h3,h4,.panel-heading,.feedback-title) {
+  color:var(--heading);
+  line-height:1.2;
+  letter-spacing:normal;
+}
+.preview-module[data-fve-theme] :is(main,.master-main,.admin-content) h1,
+.preview-module[data-fve-theme] :is(#trainer,#admin) .dashboard-title h2 {
+  font-size:var(--fve-title-size);
+}
+.preview-module[data-fve-theme] :is(main,.master-main,#trainer,#admin,.admin-content) :is(h2,.panel-heading,.feedback-title) {
+  font-size:var(--fve-heading-size);
+}
+.preview-module[data-fve-theme] :is(main,.master-main,#trainer,#admin,.admin-content) :is(h3,h4) {
+  font-size:var(--fve-subheading-size);
+}
+.preview-module[data-fve-theme] :is(main,.master-main,#trainer,#admin,.admin-content) p:not(.hint,.muted,.sub,.note,.demo-note,.sendnote,.log) {
+  font-size:var(--fve-body-size);
+}
+.preview-module[data-fve-theme] :is(label,button,.btn,.action,.section,.step) {
+  font-size:var(--fve-control-size);
+}
+.preview-module[data-fve-theme] :is(select,input,textarea) { font-size:var(--fve-body-size); }
+.preview-module[data-fve-theme] :is(.hint,.muted,.sub,.note,.demo-note,.sendnote,.foot,.friendly-note,.cal-legend,.cal-footnote,.section-note) {
+  color:var(--description);
+  font-size:var(--fve-note-size);
+}
+.preview-module[data-fve-theme] :is(.eyebrow,.app-eyebrow,.kpi,.list-row b,.stats strong,.amount strong,.receipt strong) {
+  color:var(--landing-accent);
+}
+.preview-module[data-fve-theme] :is(.item:not(.red),.demo-row,.list-row,.dashboard-card,.friendly-entry,.reporter,.timeline,.event,.photo,.match,.cal-day,.cal-grid,.cal-list,.slot,.title-card,.toast,dialog) {
+  color:var(--heading);
+  background:var(--landing-fixture);
+  border-color:var(--fve-card-edge);
+}
+.preview-module[data-fve-theme] :is(.event,.log,.demo-status,.status,.demo-row p,.demo-row small,.match-team,.score-time,.score-venue,.panel label) {
+  color:var(--heading);
+}
+.preview-module[data-fve-theme] :is(.log,.demo-status,.status):not(.good,.error) {
+  background:var(--landing-tab);
+  border-color:var(--fve-card-edge);
+}
+.preview-module[data-fve-theme] :is(.cal-tabs,.cal-nav,.steps,.step,.cal-day-heading,.cal-nav button,.outline):not(.matchcenter-back) {
+  background:var(--landing-tab);
+  border-color:var(--fve-card-edge);
+  color:var(--heading);
+}
+.preview-module[data-fve-theme] :is(div.cal-tabs button[aria-pressed=true],.cal-day-heading.selected,.match.active,.step.active) {
+  background:var(--landing-accent);
+  border-color:var(--landing-accent);
+  color:var(--landing-selected-text);
+}
+.preview-module[data-fve-theme] :is(.badge,.cal-event,.pitch-tag,.pitch-icon,.notice,.demo-banner,.warning,.receipt-mark,.receipt .check) {
+  color-scheme:light;
+}
+.preview-module[data-fve-theme] :is(.notice,.demo-banner,.warning) {
+  background:#fae3b2;
+  border-color:#c49d54;
+  color:#48250f;
+}
+.preview-module[data-fve-theme] :is(.cal-event,.pitch-tag,.pitch-icon,.badge) :is(small,strong) { color:inherit; }
+.preview-module[data-fve-theme] :is(.cal-event.home span,.pitch-card .pitch-tag.home,.badge.live) { color:#8d230e; }
+.preview-module[data-fve-theme] :is(.calendar-date label,.timeline-heading span,.slot span,.match-head,.reporter p,.reporter label,.event small,.fve-support-tile p) { color:var(--description); }
+.preview-module[data-fve-theme] .event strong { color:var(--heading); }
+.preview-module[data-fve-theme] .fve-support-tile .fve-support-missing {
+  background:var(--landing-fixture);
+  border-color:var(--fve-card-edge);
+}
+.preview-module[data-fve-theme] :is(.match .fixture b,.slot b,.category,.reporter-title b,.event .minute) { color:var(--landing-accent); }
+.preview-module[data-fve-theme] .reporter-title small { color:#65450f; }
+.preview-module[data-fve-theme] .opponent-mark { color:#8d230e; }
+.preview-module[data-fve-theme] .timeline .icon,
+.preview-module[data-fve-theme] .crest-placeholder { background:#f1dfb3;color:#4f2c15; }
+.preview-module[data-fve-theme] .score-hero {
+  background:radial-gradient(ellipse at 50% 20%,#b22b16,transparent 70%),#7e1c10;
+  color:#fff5e3;
+}
+.preview-module[data-fve-theme] .score-hero .badge.live { color:#fff5e3; }
+.preview-module[data-fve-theme] .score-hero :is(.score-time,.score-venue) { color:#ffe4a3; }
+.preview-module[data-fve-theme] .item.red { color:#5f160f; }
+.preview-module[data-fve-theme] .item.red .muted { color:#6d281f; }
+.preview-module[data-fve-theme] :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])) {
+  background:var(--landing-tab);
+  border-color:var(--fve-card-edge);
+  color:var(--heading);
+}
+.preview-module[data-fve-theme] :is(input,textarea)::placeholder { color:var(--description); opacity:1; }
+.preview-module[data-fve-theme] :is(input[type=checkbox],input[type=radio],input[type=range]) { accent-color:var(--landing-accent); }
+.preview-module[data-fve-theme] :is(button,a,input,select,textarea,summary):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) .card,
+.preview-module[data-module="friendly"][data-fve-theme] #admin .stat,
+.preview-module[data-module="friendly"][data-fve-theme] #login.friendly-entry {
+  background:var(--fve-card-metal);
+  color:var(--heading);
+  border-color:var(--fve-card-edge);
+  border-block-start-color:var(--landing-accent);
+  box-shadow:none;
+}
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) :is(.matchup,#leiterInfo,.dashboard-filters) {
+  background:var(--landing-fixture);
+  color:var(--description);
+  border-color:var(--fve-card-edge);
+}
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) :is(label,.section,.stat .num) { color:var(--heading); }
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) label { font-size:var(--fve-control-size); }
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) :is(.intro,.hint,.sendnote,#adminMsg,#pageInfo),
+.preview-module[data-module="friendly"][data-fve-theme] #login .friendly-note { color:var(--description); }
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) :is(select,input,textarea):not([type=checkbox],[type=radio],[type=range],[type=file]) {
+  background:var(--landing-tab);
+  color:var(--heading);
+  border-color:var(--fve-card-edge);
+  font-size:var(--fve-body-size);
+}
+.preview-module[data-module="friendly"][data-fve-theme] :is(#trainer,#admin) .btn { font-size:var(--fve-control-size); }
+.preview-module[data-module="friendly"][data-fve-theme]:has(#login) .foot { color:var(--description); }
+#sharedPush[data-fve-theme] {
+  color-scheme:var(--fve-color-scheme);
+  background:var(--fve-card-metal);
+  color:var(--heading);
+}
+#sharedPush[data-fve-theme] :is(fieldset,.push-actions) { border-color:var(--fve-card-edge); }
+#sharedPush[data-fve-theme] label:has(input:checked) { background:var(--landing-fixture); }
+#sharedPush[data-fve-theme] label:has(input:disabled) { color:var(--description); }
+#sharedPush[data-fve-theme] input { accent-color:var(--landing-accent); }
+#sharedPush[data-fve-theme] .push-title { font-size:22px; }
+#sharedPush[data-fve-theme] .push-actions button { font-size:14px; }
+}
+.preview-module[data-module="start"][data-fve-theme] .highlights {
+  border-block-start:3px solid var(--landing-accent);
+}
+.preview-module[data-module="start"][data-fve-theme] #feedback {
+  background:var(--landing-idea);
+}
+.preview-module[data-module="start"][data-fve-theme] .highlight-game:not(.cancelled) {
+  background:var(--landing-fixture);
+  border-inline-start:3px solid var(--landing-accent);
+}
+.preview-module[data-fve-theme] .highlight-game.away:not(.cancelled) {
+  border-inline-start-color:#7893ab;
+}
+.preview-module[data-fve-theme] .highlight-game.cancelled {
+  background:#693028;
+  border-color:#f0a091;
+  color:#fff5e3;
+}
+.preview-module[data-fve-theme] .highlight-game.cancelled small { color:#ffe2d8; }
+.preview-module[data-fve-theme] :is(.highlight-games .empty,.foot) { color:var(--description); }
+.preview-module[data-fve-theme] .highlight-games .empty { border-color:var(--fve-card-edge); }
+.preview-module[data-fve-theme] :is(button.gold,a.btn.gold) { color:var(--fve-button-ink); }
+.preview-module[data-fve-theme] main .matchday-banner h2,
+.preview-module[data-fve-theme] main .matchday-banner .matchday-news h3 { color:#fff7e6; }
+.preview-module[data-fve-theme] main .matchday-banner .matchday-news h3,
+.preview-module[data-fve-theme] .matchday-fixture strong { font-size:var(--fve-title-size); }
+.preview-module[data-fve-theme="abendspiel"] .matchday-banner {
+  background:
+    repeating-linear-gradient(130deg,transparent 0 62px,#ffffff0b 63px 64px,transparent 65px 124px),
+    radial-gradient(ellipse at 17% 0%,#c83821,transparent 67%),
+    #811c14;
+}
+
+  .preview-module[data-fve-theme] .panel,.preview-module[data-fve-theme] .card {
+    background:var(--fve-card-metal);color:var(--heading);border-color:var(--fve-card-edge);
+  }
+  .preview-module[data-fve-theme] :is(main a,.home) {color:var(--landing-accent)}
+  .preview-module[data-fve-theme] :is(a.btn,a.home) {background:#edc370;color:#321607}
+  .fixtures {list-style:none;padding:0}
+  .fixtures li {border-top:1px solid var(--fve-card-edge);padding:10px 0}
+  .fixtures time,.fixtures small {display:block;color:var(--description)}
+  </style></head>
+<body class="preview-module" data-fve-theme="abendspiel"><header><div class="head"><img src="assets/fve-crest.svg" alt="FVE-Vereinswappen"><div><small>FV 1920 EPPERTSHAUSEN E.V.</small><strong>FVE ONE 360°</strong></div></div></header><main><nav class="nav" aria-label="Spielplan-Navigation"><a class="btn" href="index.html">Startseite</a></nav><section class="panel"><h1>Offizieller Spielplan</h1><p>DFBnet-Vereinsspielplan · Exportstand 4. Dezember 2026. Terminänderungen bitte bei FUSSBALL.DE prüfen.</p>
+<ul class="fixtures"><li><time datetime="2026-12-04T17:00">04.12.2026 · 17:00 Uhr</time><small>D-Junioren</small><strong>FV Eppertshausen 2 – TSV Altheim 1</strong></li>
+<li><time datetime="2026-12-05T13:00">05.12.2026 · 13:00 Uhr</time><small>E-Junioren</small><strong>FV Eppertshausen 2 – TS Ober-Roden 3</strong></li>
+<li><time datetime="2026-12-05T15:00">05.12.2026 · 15:00 Uhr</time><small>C-Junioren</small><strong>FV Eppertshausen 1 – TSG Bad König 1</strong></li>
+<li><time datetime="2026-12-06T18:00">06.12.2026 · 18:00 Uhr</time><small>A-Junioren</small><strong>SC Vikt. 06 Griesheim 2 – FV Eppertshausen 1</strong></li>
+<li><time datetime="2026-12-10T17:30">10.12.2026 · 17:30 Uhr</time><small>E-Junioren</small><strong>SV Groß-Bieberau 1 – FV Eppertshausen 2</strong></li>
+<li><time datetime="2026-12-12T12:00">12.12.2026 · 12:00 Uhr</time><small>D-Junioren</small><strong>FV Eppertshausen 1 – JFV Groß-Umstadt 3</strong></li>
+<li><time datetime="2026-12-28T09:00">28.12.2026 · 09:00 Uhr</time><small>F-Junioren</small><strong>FC Viktoria Urberach 1 (FB, FJ) – FV Eppertshausen 1 (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T09:45">28.12.2026 · 09:45 Uhr</time><small>F-Junioren</small><strong>Germania Ober-Roden (FB, FJ) – FV Eppertshausen 1 (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T10:30">28.12.2026 · 10:30 Uhr</time><small>F-Junioren</small><strong>FV Eppertshausen 1 (FB, FJ) – Spvgg. Oberrad (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T11:15">28.12.2026 · 11:15 Uhr</time><small>F-Junioren</small><strong>TSV Langstadt 1 (FB, FJ) – FV Eppertshausen 1 (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T11:51">28.12.2026 · 11:51 Uhr</time><small>F-Junioren</small><strong>FV Eppertshausen 1 (FB, FJ) – Gemaa Tempelsee OF III (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T12:18">28.12.2026 · 12:18 Uhr</time><small>F-Junioren</small><strong>SC Hassia Dieburg 1 (FB, FJ) – FV Eppertshausen 1 (FB, FJ)</strong></li>
+<li><time datetime="2026-12-28T12:45">28.12.2026 · 12:45 Uhr</time><small>F-Junioren</small><strong>FV Eppertshausen 1 (FB, FJ) – TS Ober-Roden 1 (FB, FJ)</strong></li>
+<li><time datetime="2027-01-17T09:30">17.01.2027 · 09:30 Uhr</time><small>F-Junioren</small><strong>FC Kickers Rhein-Main GG - Kinderfestival – FV Eppertshausen 1</strong></li>
+<li><time datetime="2027-01-31T13:00">31.01.2027 · 13:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen II – SV Weiterstadt</strong></li>
+<li><time datetime="2027-02-04T19:00">04.02.2027 · 19:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen – TS Ober-Roden</strong></li>
+<li><time datetime="2027-02-07T13:00">07.02.2027 · 13:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen II – TSG Messel II</strong></li>
+<li><time datetime="2027-02-14T15:00">14.02.2027 · 15:00 Uhr</time><small>Herren</small><strong>Germ. Eberstadt – FV Eppertshausen</strong></li>
+<li><time datetime="2027-02-17T19:30">17.02.2027 · 19:30 Uhr</time><small>Herren</small><strong>FV Eppertshausen – TSV Altheim</strong></li>
+<li><time datetime="2027-02-20T16:00">20.02.2027 · 16:00 Uhr</time><small>A-Junioren</small><strong>Darmstädter TSG 1 – FV Eppertshausen 1</strong></li>
+<li><time datetime="2027-02-21T13:00">21.02.2027 · 13:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen II – SV Viktoria Kleestadt II</strong></li>
+<li><time datetime="2027-02-21T15:00">21.02.2027 · 15:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen – SG Nieder-Roden</strong></li>
+<li><time datetime="2027-02-27T12:00">27.02.2027 · 12:00 Uhr</time><small>D-Junioren</small><strong>JFV Gersprenztal 3 – FV Eppertshausen 1</strong></li>
+<li><time datetime="2027-02-27T15:00">27.02.2027 · 15:00 Uhr</time><small>Herren</small><strong>FV Eppertshausen – SG Modau</strong></li>
+<li><time datetime="2027-02-27T18:00">27.02.2027 · 18:00 Uhr</time><small>A-Junioren</small><strong>JSG Dieburg-Klein-Zimmern 1 – FV Eppertshausen 1</strong></li>
+<li><time datetime="2027-02-28T10:30">28.02.2027 · 10:30 Uhr</time><small>B-Junioren</small><strong>FV Eppertshausen1 – JFV Groß-Umstadt 2</strong></li>
+<li><time datetime="2027-02-28T12:30">28.02.2027 · 12:30 Uhr</time><small>Herren</small><strong>FV Eppertshausen II – Viktoria Klein-Zimmern</strong></li></ul><p><a href="https://www.fussball.de/verein/fv-eppertshausen-hessen/-/id/00ES8GN9V8000037VV0AG08LVUPGND5I" target="_blank" rel="noopener noreferrer">Aktuelle Termine und Ergebnisse bei FUSSBALL.DE</a></p></section></main></body></html>
